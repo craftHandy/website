@@ -9,10 +9,6 @@ import { WhatsAppWidget } from "@/components/shared/whatsappWidget";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-      process.env.NEXT_PUBLIC_API_URL?.trim() ||
-      "",
-  ),
   title: {
     default: "Ratna Treasure Handicraft — Handcrafted Indian Jewelry",
     template: "%s | Ratna Treasure Handicraft",
