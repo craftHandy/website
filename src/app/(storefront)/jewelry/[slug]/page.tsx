@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, getRelatedProducts } from "@/lib/api";
-import { formatPrice, calculateDiscount } from "@/lib/utils";
+import { formatPrice, calculateDiscount, getPublicSiteUrl, resolvePublicAssetUrl } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ProductCard } from "@/components/shared/product-card";
@@ -20,20 +20,34 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const product = getProductBySlug(slug);
 
-  if (!product) {
-    return { title: "Product Not Found" };
-  }
+  if (!product) return { title: "Product Not Found" };
 
   const seo = product.seo as { title?: string; description?: string; ogImage?: string } | null;
   const images = product.images as { url: string; alt?: string }[];
+  const title = seo?.title || product.title;
+  const description = seo?.description || `Discover the ${product.title} — handcrafted Indian jewelry by Ratna Treasure.`;
+  const pageUrl = `${getPublicSiteUrl()}/jewelry/${encodeURIComponent(slug)}`;
+  const imageUrl = resolvePublicAssetUrl(seo?.ogImage || images?.[0]?.url);
 
   return {
-    title: seo?.title || product.title,
-    description: seo?.description || `Discover the ${product.title} — handcrafted Indian jewelry by Ratnagiri.`,
+    title,
+    description,
+    alternates: { canonical: pageUrl },
     openGraph: {
-      title: seo?.title || product.title,
-      description: seo?.description || `Discover the ${product.title} — handcrafted Indian jewelry by Ratnagiri.`,
-      images: images?.[0]?.url ? [{ url: images[0].url }] : undefined,
+      title,
+      description,
+      url: pageUrl,
+      type: "website",
+      siteName: "Ratna Treasure Handicraft",
+      images: imageUrl
+        ? [{ url: imageUrl, alt: images?.[0]?.alt || product.title }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: imageUrl ? [imageUrl] : undefined,
     },
   };
 }
