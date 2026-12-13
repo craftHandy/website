@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, PackageCheck, Ruler, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { AddToCartBtn } from "@/components/shared/add-to-cart-btn";
 import { Badge } from "@/components/ui/badge";
 import { ImageGallery } from "@/components/shared/image-gallery";
 import { getProductById } from "@/lib/api";
-import { calculateDiscount, formatPrice } from "@/lib/utils";
+import { formatPrice, getPublicSiteUrl, resolvePublicAssetUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -17,13 +17,37 @@ interface ProductDetailProps {
 export async function generateMetadata({
   params,
 }: ProductDetailProps): Promise<Metadata> {
-  const product = await getProductById((await params).id);
-  return product
-    ? {
-        title: `${product.title} | Ratna Treasure`,
-        description: product.description || `Shop ${product.title}`,
-      }
-    : { title: "Product not found" };
+  const { id } = await params;
+  const product = await getProductById(id);
+
+  if (!product) return { title: "Product not found" };
+
+  const title = `${product.title} | Ratna Treasure`;
+  const description = product.description || `Shop ${product.title} — handcrafted jewelry by Ratna Treasure.`;
+  const pageUrl = `${getPublicSiteUrl()}/product/${encodeURIComponent(id)}`;
+  const imageUrl = resolvePublicAssetUrl(product.images?.[0]?.url);
+
+  return {
+    title,
+    description,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      title,
+      description,
+      url: pageUrl,
+      type: "website",
+      siteName: "Ratna Treasure Handicraft",
+      images: imageUrl
+        ? [{ url: imageUrl, alt: product.images?.[0]?.alt || product.title }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: imageUrl ? [imageUrl] : undefined,
+    },
+  };
 }
 
 export default async function ProductDetailPage({
@@ -58,14 +82,7 @@ export default async function ProductDetailPage({
       label: "Ideal for",
       value: occasions?.length ? occasions.join(", ") : "Not specified",
     },
-    { label: "Stock Status", value: product.stockStatus || "Not specified" },
-    {
-      label: "Stock Quantity",
-      value:
-        product.stockQuantity != null
-          ? String(product.stockQuantity)
-          : "Not specified",
-    },
+    // Stock status and quantity are hidden from product details for now.
   ];
 
   const dimesnions = [
@@ -141,6 +158,7 @@ export default async function ProductDetailPage({
               )}
             </div>
 
+            {/* Stock status is hidden for now.
             <div className="mt-5">
               {inStock ? (
                 <span className="inline-flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-400">
@@ -153,6 +171,7 @@ export default async function ProductDetailPage({
                 </span>
               )}
             </div>
+            */}
             <div className="mt-8">
               <AddToCartBtn
                 productId={product.id}
@@ -164,8 +183,9 @@ export default async function ProductDetailPage({
                 disabled={!inStock}
                 className="w-full bg-[var(--color-gold)] text-[#17130a] hover:bg-[var(--color-gold-dark)] sm:w-auto sm:min-w-64"
               >
-                {inStock ? "Add to cart" : "Out of stock"}
+                Add to cart
               </AddToCartBtn>
+              {/* Items-left and out-of-stock messages are hidden for now.
               {!hasStockLeft && (
                 <p className="mt-2 text-xs text-red-400">
                   This piece is out of stock.
@@ -178,6 +198,7 @@ export default async function ProductDetailPage({
                     Only {product.stockQuantity} left in stock.
                   </p>
                 )}
+              */}
             </div>
             <div className="my-8 h-px bg-[var(--color-border-subtle)]" />
 

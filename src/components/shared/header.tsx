@@ -6,7 +6,6 @@ import { useState, useRef, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ShoppingBag,
   Search,
   Menu,
   X,
@@ -24,7 +23,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useCartStore } from "@/store/cart";
 import { useUserStore } from "@/store/user";
 import { decodeJwtPayload, getCategories, isAccessTokenExpired } from "@/lib/api";
 import { useTheme } from "@/app/providers";
@@ -73,7 +71,6 @@ export function Header() {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
   const [catOpen, setCatOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [hasAccessToken, setHasAccessToken] = useState(false);
   const [tokenEmail, setTokenEmail] = useState("");
   const [search, setSearch] = useState(params.get("search") || "");
@@ -81,13 +78,9 @@ export function Header() {
   const userMenuRef = useRef<HTMLDivElement>(null);
   const user = useUserStore((s) => s.user);
   const clearUser = useUserStore((s) => s.clearUser);
-  const itemCount = useCartStore((s) =>
-    s.items.reduce((a, b) => a + b.quantity, 0),
-  );
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    setMounted(true);
     const token = window.localStorage.getItem("access_token");
 
     if (token && isAccessTokenExpired(token)) {
@@ -399,23 +392,7 @@ export function Header() {
               )}
             </div>
 
-            {/* Cart */}
-            <Link
-              href="/cart"
-              className="relative p-2 text-white hover:text-[#e9c176] transition-colors"
-            >
-              <ShoppingBag className="size-5 text-white" />
-
-              {mounted && itemCount > 0 && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-[#e9c176] text-[#0a0a0a] text-[10px] flex items-center justify-center font-semibold"
-                >
-                  {itemCount}
-                </motion.span>
-              )}
-            </Link>
+            {/* Cart entry point is paused while orders are handled by inquiry. */}
           </div>
         </div>
 
