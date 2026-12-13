@@ -8,20 +8,7 @@ import { Providers } from "./providers";
 import { WhatsAppWidget } from "@/components/shared/whatsappWidget";
 import { Toaster } from "@/components/ui/toaster";
 
-const metadataBase = (() => {
-  const configuredUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    process.env.NEXT_PUBLIC_API_URL?.trim();
-
-  try {
-    return new URL(configuredUrl || "http://localhost:3000");
-  } catch {
-    return new URL("http://localhost:3000");
-  }
-})();
-
 export const metadata: Metadata = {
-  metadataBase,
   title: {
     default: "Ratna Treasure Handicraft — Handcrafted Indian Jewelry",
     template: "%s | Ratna Treasure Handicraft",
