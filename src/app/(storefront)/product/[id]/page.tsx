@@ -3,10 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { AddToCartBtn } from "@/components/shared/add-to-cart-btn";
-import { Badge } from "@/components/ui/badge";
 import { ImageGallery } from "@/components/shared/image-gallery";
 import { getProductById } from "@/lib/api";
-import { formatPrice, getPublicSiteUrl, resolvePublicAssetUrl } from "@/lib/utils";
+import { getPublicSiteUrl, resolvePublicAssetUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -56,9 +55,6 @@ export default async function ProductDetailPage({
   const product = await getProductById((await params).id);
   if (!product) notFound();
 
-  const discounted =
-    !!product.discountedPrice && product.discountedPrice < product.price;
-  const price = discounted ? product.discountedPrice! : product.price;
   const hasStockLeft =
     product.stockQuantity == null || product.stockQuantity > 0;
   const inStock =
@@ -140,23 +136,7 @@ export default async function ProductDetailPage({
               </p>
             )}
 
-            <div className="mt-7 flex items-center gap-3">
-              <span className="text-3xl font-semibold">
-                {formatPrice(Number(price))}
-              </span>
-              {discounted && (
-                <>
-                  <span className="text-lg text-[var(--color-gold-muted)] line-through">
-                    {formatPrice(Number(product.price))}
-                  </span>
-                  {product.discountPercentage > 0 ? (
-                    <Badge variant="default">
-                      {product.discountPercentage}% OFF
-                    </Badge>
-                  ) : null}
-                </>
-              )}
-            </div>
+            {/* Price is intentionally hidden on the product detail page. */}
 
             {/* Stock status is hidden for now.
             <div className="mt-5">

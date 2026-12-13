@@ -22,8 +22,8 @@ export function getDiscountedPrice(price: number, discountPercent: number): numb
 }
 
 export function getPublicSiteUrl(): string {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  return (siteUrl || "http://localhost:3000").replace(/\/$/, "");
+  const siteUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+  return (siteUrl || "").replace(/\/$/, "");
 }
 
 export function resolvePublicAssetUrl(

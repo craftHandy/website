@@ -9,7 +9,7 @@ interface AddToCartBtnProps {
   productId: string;
   slug: string;
   title: string;
-  price: number;
+  price?: number;
   image?: string;
   quantity?: number;
   stockQuantity?: number | null;
@@ -17,6 +17,7 @@ interface AddToCartBtnProps {
   size?: "default" | "sm" | "lg";
   className?: string;
   children?: React.ReactNode;
+  label?: string;
   disabled?: boolean;
 }
 
@@ -72,6 +73,7 @@ interface AddToCartBtnProps {
 export function AddToCartBtn({
   title,
   image,
+  label = "Inquire on WhatsApp",
   variant = "default",
   size = "default",
   className,
@@ -137,7 +139,7 @@ export function AddToCartBtn({
         aria-label={`Inquire about ${title} on WhatsApp`}
       >
         <MessageCircle className="mr-2 h-4 w-4" />
-        Inquire on WhatsApp
+        {label}
       </a>
     </Button>
   );
