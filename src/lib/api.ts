@@ -108,6 +108,10 @@ function toCategorySlug(value: string, fallback: string) {
 }
 
 export async function getCategories(): Promise<Category[]> {
+  // A missing API origin must not turn the path into a relative URL during
+  // server rendering (Node's fetch requires an absolute URL).
+  if (!API_BASE_URL) return [];
+
   try {
     const response = await fetch(CATEGORIES_ENDPOINT, {
       next: { revalidate: 60 },
@@ -141,6 +145,8 @@ export async function getCategories(): Promise<Category[]> {
 }
 
 export async function getMaterials(): Promise<{ id: string; name: string }[]> {
+  if (!API_BASE_URL) return [];
+
   try {
     const response = await fetch(MATERIALS_ENDPOINT, {
       next: { revalidate: 60 },
@@ -169,6 +175,8 @@ export async function getMaterials(): Promise<{ id: string; name: string }[]> {
 }
 
 export async function getOccasions(): Promise<{ id: string; name: string }[]> {
+  if (!API_BASE_URL) return [];
+
   try {
     const response = await fetch(OCCASIONS_ENDPOINT, {
       next: { revalidate: 60 },
@@ -201,6 +209,8 @@ export function getCollections(): Collection[] {
 }
 
 export async function getHeroSlides(): Promise<HeroSlide[]> {
+  if (!API_BASE_URL) return [];
+
   try {
     const response = await fetch(HERO_SLIDES_ENDPOINT, {
       next: { revalidate: 60 },
@@ -374,14 +384,16 @@ function mapApiProducts(rawProducts: any[]): Product[] {
   return rawProducts
     .filter((product: any) => product?.id != null && product?.title)
     .map((product: any, index: number): Product => {
-      const price = Number(product.price) || 0;
+      const price = product.price == null || product.price === ""
+        ? undefined
+        : Number(product.price);
       const discountPercentage = Number(product.discountPercentage) || 0;
 
       return {
         id: String(product.id),
         title: String(product.title),
         slug: product.slug || `product-${product.id}`,
-        price,
+        ...(Number.isFinite(price) ? { price } : {}),
         discountedPrice: product.discountedPrice
           ? product.discountedPrice
           : undefined,
@@ -585,13 +597,18 @@ export async function getProductById(id: string): Promise<Product | null> {
       ...product,
       title: raw.title || product.title,
       slug: raw.slug || product.slug,
-      price: Number(raw.price) || product.price,
+      price:
+        raw.price != null && raw.price !== "" && Number.isFinite(Number(raw.price))
+          ? Number(raw.price)
+          : product.price,
       discountPercentage:
         Number(raw.discountPercentage) || product.discountPercentage || 0,
-      discountedPrice: raw.discountPercentage
-        ? (Number(raw.price) || product.price) *
-          (1 - Number(raw.discountPercentage) / 100)
-        : product.discountedPrice,
+      discountedPrice:
+        raw.discountPercentage &&
+        (raw.price != null || product.price != null)
+          ? (Number(raw.price ?? product.price) || 0) *
+            (1 - Number(raw.discountPercentage) / 100)
+          : product.discountedPrice,
       description: raw.description || product.description || undefined,
       materials,
       occasion: occasions,

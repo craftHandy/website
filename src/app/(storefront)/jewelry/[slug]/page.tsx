@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, getRelatedProducts } from "@/lib/api";
-import { formatPrice, calculateDiscount, getPublicSiteUrl, resolvePublicAssetUrl } from "@/lib/utils";
+import { getPublicSiteUrl, resolvePublicAssetUrl } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ProductCard } from "@/components/shared/product-card";
@@ -61,10 +61,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   const images = product.images as { url: string; alt?: string }[];
-  const hasDiscount = product.discountedPrice && product.discountedPrice < product.price;
-  const discountPercent = hasDiscount ? calculateDiscount(product.price, product.discountedPrice!) : 0;
-  const currentPrice = hasDiscount ? product.discountedPrice! : product.price;
-
   const relatedProducts = getRelatedProducts(product, 4);
 
   const jsonLd = {
@@ -75,8 +71,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
     image: images.map((img) => img.url),
     offers: {
       "@type": "Offer",
-      price: currentPrice,
-      priceCurrency: "INR",
       availability: product.stockStatus === "In Stock"
         ? "https://schema.org/InStock"
         : product.stockStatus === "Limited Stock"
@@ -133,19 +127,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {product.craftType && (
                   <p className="text-sm text-gold-muted mb-4">{product.craftType}</p>
                 )}
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="text-2xl md:text-3xl font-semibold text-[var(--color-foreground)]">
-                    {formatPrice(currentPrice)}
-                  </span>
-                  {hasDiscount && (
-                    <>
-                      <span className="text-lg text-gold-muted line-through">
-                        {formatPrice(product.price)}
-                      </span>
-                      <Badge variant="sale">{discountPercent}% OFF</Badge>
-                    </>
-                  )}
-                </div>
+                {/* Price is intentionally hidden on jewelry detail pages. */}
                 <div className="flex items-center gap-2 mb-6">
                   {product.stockStatus === "In Stock" && (
                     <Badge variant="instock">In Stock</Badge>
@@ -164,7 +146,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   productId={product.id}
                   slug={product.slug}
                   title={product.title}
-                  price={currentPrice}
+                  price={product.discountedPrice ?? product.price}
                   image={images?.[0]?.url}
                 />
               </div>

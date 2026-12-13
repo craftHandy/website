@@ -2,7 +2,7 @@ export interface Product {
   id: string;
   title: string;
   slug: string;
-  price: number;
+  price?: number;
   discountPercentage: number;
   description?: string;
   materials?: string[];
@@ -29,7 +29,7 @@ export interface Product {
   collectionId?: string | null;
   collection?: Collection | null;
   createdAt?: string;
-  discountedPrice:number
+  discountedPrice?: number;
   discountAmount?:number
   
 }
