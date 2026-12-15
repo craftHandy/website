@@ -67,7 +67,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
-    description: `Handcrafted ${product.title} by Ratnagiri`,
+    description: `Handcrafted ${product.title} by Ratna treasure`,
     image: images.map((img) => img.url),
     offers: {
       "@type": "Offer",
@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         : "https://schema.org/OutOfStock",
       seller: {
         "@type": "Organization",
-        name: "Ratnagiri",
+        name: "Ratna treasure",
       },
     },
   };
@@ -179,7 +179,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     {product.description ? (
                       <p>{product.description}</p>
                     ) : (
-                      <p>A handcrafted piece from the Ratnagiri collection, made with devotion by master artisans using traditional Indian jewelry techniques.</p>
+                      <p>A handcrafted piece from the Ratna treasure collection, made with devotion by master artisans using traditional Indian jewelry techniques.</p>
                     )}
                   </div>
                 </TabsContent>
@@ -192,13 +192,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
                           Passed down through generations of artisans, this craft transforms precious metals and sacred forms into devotional art.
                         </p>
                         <p>
-                          At Ratnagiri, we work directly with master craftspeople who have dedicated their lives to preserving these techniques.
+                          At Ratna treasure, we work directly with master craftspeople who have dedicated their lives to preserving these techniques.
                           Each piece undergoes meticulous hand-finishing, ensuring that the legacy of Himalayan craftsmanship lives on in every detail.
                         </p>
                       </>
                     ) : (
                       <p>
-                        At Ratnagiri, every piece is handcrafted by master artisans who carry forward centuries of Himalayan tradition.
+                        At Ratna treasure, every piece is handcrafted by master artisans who carry forward centuries of Himalayan tradition.
                         From the initial sketch to the final polish, each step is performed with the care and precision that our heritage demands.
                       </p>
                     )}
@@ -241,7 +241,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                       </li>
                     </ul>
                     <p className="text-xs text-gold-muted mt-4">
-                      All jewelry is carefully packaged in our signature Ratnagiri box.
+                      All jewelry is carefully packaged in our signature Ratna treasure box.
                       Free insured shipping on orders above ₹25,000.
                     </p>
                   </div>

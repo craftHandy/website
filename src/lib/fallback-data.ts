@@ -240,7 +240,7 @@ export const FALLBACK_HERO_SLIDES: HeroSlide[] = [
 
 export const FALLBACK_SETTINGS: SiteSetting[] = [
   { key: "heroTitle", value: "Where Heritage Meets Elegance" },
-  { key: "heroSubtitle", value: "Discover jewellery that carries centuries of Indian craftsmanship — each piece a testament to the artisans of Ratnagiri." },
+  { key: "heroSubtitle", value: "Discover jewellery that carries centuries of Indian craftsmanship — each piece a testament to the artisans of Ratna treasure." },
 ];
 
 export const FALLBACK_BLOG_POSTS: BlogPost[] = [
@@ -251,7 +251,7 @@ export const FALLBACK_BLOG_POSTS: BlogPost[] = [
     excerpt:
       "For a thousand years, the sculptors of the Kathmandu Valley have cast divine statues using a technique unchanged since antiquity.",
     content:
-      "## A Living Tradition\n\nThe lost-wax method begins with a clay core, shaped by hand and covered in beeswax. Into the wax, the artisan carves every detail — the folds of a robe, the curve of a lotus, the gaze of a deity.\n\n## The Sacred Cast\n\nOnce the wax model is complete, it is encased in a clay mould and heated. The wax melts away, leaving a perfect negative space into which molten copper or bronze is poured.\n\n## The Final Polish\n\nAfter cooling, the statue is chased, gilded with 24k gold, and painted with natural pigments. The result is not merely an object but a vessel of devotion.\n\nAt Ratnagiri, we work directly with these master craftspeople, ensuring the tradition endures and the artisans are honoured.",
+      "## A Living Tradition\n\nThe lost-wax method begins with a clay core, shaped by hand and covered in beeswax. Into the wax, the artisan carves every detail — the folds of a robe, the curve of a lotus, the gaze of a deity.\n\n## The Sacred Cast\n\nOnce the wax model is complete, it is encased in a clay mould and heated. The wax melts away, leaving a perfect negative space into which molten copper or bronze is poured.\n\n## The Final Polish\n\nAfter cooling, the statue is chased, gilded with 24k gold, and painted with natural pigments. The result is not merely an object but a vessel of devotion.\n\nAt Ratna treasure, we work directly with these master craftspeople, ensuring the tradition endures and the artisans are honoured.",
     coverImage: "https://picsum.photos/seed/kathmandu-statue/1200/900",
     author: "Ananya Sharma",
     publishedAt: "2026-02-01T10:00:00.000Z",
@@ -264,7 +264,7 @@ export const FALLBACK_BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Discover the painstaking art of Kundan — where uncut stones are wrapped in pure gold foil, a craft born in the Mughal courts.",
     content:
-      "## A Courtly Origin\n\nKundan jewellery was born in the royal courts of the Mughal era and perfected in Jaipur, where it remains the crowning jewel of Indian bridal adornment.\n\n## The Setting\n\nUnlike modern stone setting, Kundan uses no prongs. Each uncut stone is framed by strips of pure gold foil, burnished by hand until the stone sits in a luminous golden cradle.\n\n## The Enamel\n\nBeneath the stones, Meenakari enamel — vibrant blue, green and red — adds a hidden world of colour that catches the light when the piece moves.\n\nEvery Kundan piece at Ratnagiri is made in the ateliers of Jaipur by families who have practised the art for generations.",
+      "## A Courtly Origin\n\nKundan jewellery was born in the royal courts of the Mughal era and perfected in Jaipur, where it remains the crowning jewel of Indian bridal adornment.\n\n## The Setting\n\nUnlike modern stone setting, Kundan uses no prongs. Each uncut stone is framed by strips of pure gold foil, burnished by hand until the stone sits in a luminous golden cradle.\n\n## The Enamel\n\nBeneath the stones, Meenakari enamel — vibrant blue, green and red — adds a hidden world of colour that catches the light when the piece moves.\n\nEvery Kundan piece at Ratna treasure is made in the ateliers of Jaipur by families who have practised the art for generations.",
     coverImage: "https://picsum.photos/seed/kundan-royal/1200/900",
     author: "Rohan Mehta",
     publishedAt: "2026-01-20T10:00:00.000Z",
@@ -291,7 +291,7 @@ export const FALLBACK_PAGES: PageContent[] = [
     title: "Our Heritage",
     slug: "our-heritage",
     content:
-      "## The Mountain of Gems\n\nRatnagiri — the mountain of gems — was born of a simple belief: that the Himalaya and India hold the world's most extraordinary craftsmanship, and that it deserves to be treasured.\n\n## A Living Legacy\n\nFrom the master sculptors of Nepal to the Kundan ateliers of Jaipur, we partner with families who have practised their crafts for generations. Every piece we carry is made by hand, with intention, and with love.\n\n## The Promise\n\nWhen you bring a Ratnagiri piece into your home, you carry forward a story of devotion that began long before us — and that will endure long after.",
+      "## The Mountain of Gems\n\nRatna treasure — the mountain of gems — was born of a simple belief: that the Himalaya and India hold the world's most extraordinary craftsmanship, and that it deserves to be treasured.\n\n## A Living Legacy\n\nFrom the master sculptors of Nepal to the Kundan ateliers of Jaipur, we partner with families who have practised their crafts for generations. Every piece we carry is made by hand, with intention, and with love.\n\n## The Promise\n\nWhen you bring a Ratna treasure piece into your home, you carry forward a story of devotion that began long before us — and that will endure long after.",
     published: true,
   },
   {
@@ -299,7 +299,7 @@ export const FALLBACK_PAGES: PageContent[] = [
     title: "Craftsmanship",
     slug: "craftsmanship",
     content:
-      "## Hand, Not Machine\n\nAt Ratnagiri, we believe the soul of a piece lives in the hands that made it. We work exclusively with master artisans who practise traditional techniques — lost-wax casting, Kundan setting, Meenakari enameling and hand-hammered metalwork.\n\n## Materials With Meaning\n\nWe source responsibly — recycled metals, ethically mined stones, and natural pigments. Nothing is plated to deceive; everything is made to last.\n\n## Made To Be Treasured\n\nEach piece passes through the hands of many craftspeople before it reaches you. It is not fast, and it is not cheap. But it is true — and it will outlive trends.",
+      "## Hand, Not Machine\n\nAt Ratna treasure, we believe the soul of a piece lives in the hands that made it. We work exclusively with master artisans who practise traditional techniques — lost-wax casting, Kundan setting, Meenakari enameling and hand-hammered metalwork.\n\n## Materials With Meaning\n\nWe source responsibly — recycled metals, ethically mined stones, and natural pigments. Nothing is plated to deceive; everything is made to last.\n\n## Made To Be Treasured\n\nEach piece passes through the hands of many craftspeople before it reaches you. It is not fast, and it is not cheap. But it is true — and it will outlive trends.",
     published: true,
   },
 ];

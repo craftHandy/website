@@ -308,7 +308,7 @@ export function HomePageClient({
                           }}
                         >
                           <Link
-                            href="https://wa.me/+91 98714 82162?text=Hello%20Ratnagiri%2C%20I%20would%20like%20to%20chat%20with%20you."
+                            href="https://api.whatsapp.com/send?phone=919871482162&text=Hello%20Ratna treasure%2C%20I%20would%20like%20to%20chat%20with%20you."
                             target="_blank"
                             rel="noreferrer"
                             aria-label="Chat with us on WhatsApp"

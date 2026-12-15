@@ -113,7 +113,7 @@ export function AddToCartBtn({
   return (
     <Button asChild variant={variant} size={size} className={className}>
       <a
-        href="https://wa.me/919871482162"
+        href="https://api.whatsapp.com/send?phone=919871482162"
         onClick={async (event) => {
           event.preventDefault();
           const sharedImageUrl = imageUrl || "Image not available";
@@ -129,7 +129,7 @@ export function AddToCartBtn({
           }
 
           window.open(
-            `https://wa.me/919871482162?text=${encodeURIComponent(message)}`,
+            `https://api.whatsapp.com/send?phone=919871482162&text=${encodeURIComponent(message)}`,
             "_blank",
             "noopener,noreferrer",
           );
@@ -144,3 +144,4 @@ export function AddToCartBtn({
     </Button>
   );
 }
+

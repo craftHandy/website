@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Blogs",
-  description: "Discover the blog posts behind Himalayan handicraft traditions, artisan craftsmanship, and the heritage of Ratnagiri.",
+  description: "Discover the blog posts behind Himalayan handicraft traditions, artisan craftsmanship, and the heritage of Ratna treasure.",
 };
 
 interface BlogsPageProps {
@@ -31,7 +31,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
           <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-end">
             <div>
               <p className="text-gold tracking-[0.28em]  text-xs font-medium mb-4">
-                Ratnagiri Journal
+                Ratna treasure Journal
               </p>
               <h1 className="text-fluid-h2 md:text-fluid-display lg:text-fluid-hero font-serif text-[var(--color-foreground)] mb-5 leading-tight">
                 Discover the stories shaping our craft

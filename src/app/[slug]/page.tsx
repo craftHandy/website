@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: DynamicPageProps): Promise<Me
   const page = getPageContent(slug);
   if (!page) return { title: "Page Not Found" };
   return {
-    title: `${page.title} | Ratnagiri`,
+    title: `${page.title} | Ratna treasure`,
     description: page.content?.slice(0, 160) || page.title,
   };
 }

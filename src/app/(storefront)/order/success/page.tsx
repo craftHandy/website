@@ -32,7 +32,7 @@ export default function OrderSuccessPage() {
           Your order has been placed successfully. You will receive a confirmation email shortly with your order details and tracking information.
         </p>
         <p className="text-gold-muted text-sm mb-10">
-          Each piece will be carefully crafted and packaged in our signature Ratnagiri box before it begins its journey to you.
+          Each piece will be carefully crafted and packaged in our signature Ratna treasure box before it begins its journey to you.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

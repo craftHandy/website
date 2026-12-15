@@ -60,7 +60,7 @@ export default function CarePage() {
             <h2 className="text-xl font-serif text-[var(--color-foreground)] mb-4">Professional Cleaning</h2>
             <p className="text-sm leading-relaxed font-poppins">
               For annual maintenance or deep cleaning, we recommend professional jewelry cleaning. Contact us at{" "}
-              <span className="text-gold">ratnacraft@gmail.com</span> to schedule a professional cleaning for your Ratnagiri pieces.
+              <span className="text-gold">ratnacraft@gmail.com</span> to schedule a professional cleaning for your Ratna treasure pieces.
             </p>
           </section>
         </div>

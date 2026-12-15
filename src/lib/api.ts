@@ -398,6 +398,10 @@ function mapApiProducts(rawProducts: any[]): Product[] {
           ? product.discountedPrice
           : undefined,
         discountPercentage,
+        description:
+          typeof product.description === "string"
+            ? product.description
+            : undefined,
         materials: Array.isArray(product.materials)
           ? product.materials
               .map((material: any) =>

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Ratnagiri's terms and conditions for using our website and purchasing our jewelry.",
+  description: "Ratna treasure's terms and conditions for using our website and purchasing our jewelry.",
 };
 
 export default function TermsPage() {
@@ -20,7 +20,7 @@ export default function TermsPage() {
         <div className="space-y-8 text-sm text-[var(--color-cream-dark)]/70 leading-relaxed">
           <section>
             <h2 className="text-lg font-serif text-[var(--color-foreground)] mb-3">1. Acceptance of Terms</h2>
-            <p className="font-poppins">By accessing and using the Ratnagiri website, you accept and agree to be bound by these terms and conditions. If you do not agree, please do not use our website.</p>
+            <p className="font-poppins">By accessing and using the Ratna treasure website, you accept and agree to be bound by these terms and conditions. If you do not agree, please do not use our website.</p>
           </section>
 
           <section>
@@ -45,12 +45,12 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-lg font-serif text-[var(--color-foreground)] mb-3">6. Intellectual Property</h2>
-            <p className="font-poppins">All content, images, designs, and trademarks on this website are the property of Ratnagiri. Any unauthorized reproduction, distribution, or use is strictly prohibited.</p>
+            <p className="font-poppins">All content, images, designs, and trademarks on this website are the property of Ratna treasure. Any unauthorized reproduction, distribution, or use is strictly prohibited.</p>
           </section>
 
           <section>
             <h2 className="text-lg font-serif text-[var(--color-foreground)] mb-3">7. Limitation of Liability</h2>
-            <p className="font-poppins">Ratnagiri shall not be held liable for any indirect, incidental, or consequential damages arising from the use of our website or products. Our total liability shall not exceed the purchase price of the product in question.</p>
+            <p className="font-poppins">Ratna treasure shall not be held liable for any indirect, incidental, or consequential damages arising from the use of our website or products. Our total liability shall not exceed the purchase price of the product in question.</p>
           </section>
 
           <section>
