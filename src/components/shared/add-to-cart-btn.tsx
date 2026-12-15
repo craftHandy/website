@@ -1,7 +1,6 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { API_BASE_URL } from "@/lib/api";
 
@@ -78,62 +77,18 @@ export function AddToCartBtn({
   size = "default",
   className,
 }: AddToCartBtnProps) {
-  const [imageFile, setImageFile] = useState<File | null>(null);
   const imageUrl = image
     ? /^https?:\/\//i.test(image)
       ? image
       : `${API_BASE_URL}${image.startsWith("/") ? "" : "/"}${image}`
     : "";
-
-  useEffect(() => {
-    let cancelled = false;
-    setImageFile(null);
-    if (!imageUrl) return;
-
-    fetch(imageUrl)
-      .then((response) => {
-        if (!response.ok) throw new Error("Could not load product image");
-        return response.blob();
-      })
-      .then((blob) => {
-        if (cancelled || !blob.type.startsWith("image/")) return;
-        const extension = blob.type.split("/")[1]?.split(";")[0] || "jpg";
-        const filename = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "product";
-        setImageFile(new File([blob], `${filename}.${extension}`, { type: blob.type }));
-      })
-      .catch(() => {
-        // Cross-origin image hosts may block fetching; the WhatsApp link below remains available.
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [imageUrl, title]);
+  const message = `Hello, I would like to inquire about ${title}.\nImage: ${imageUrl || "Image not available"}`;
+  const whatsappUrl = `https://api.whatsapp.com/send?phone=919871482162&text=${encodeURIComponent(message)}`;
 
   return (
     <Button asChild variant={variant} size={size} className={className}>
       <a
-        href="https://api.whatsapp.com/send?phone=919871482162"
-        onClick={async (event) => {
-          event.preventDefault();
-          const sharedImageUrl = imageUrl || "Image not available";
-          const message = `Hello, I would like to inquire about ${title}.\nImage: ${sharedImageUrl}`;
-
-          if (imageFile && navigator.share && navigator.canShare?.({ files: [imageFile] })) {
-            try {
-              await navigator.share({ files: [imageFile], text: `Hello, I would like to inquire about ${title}.` });
-              return;
-            } catch (error) {
-              if (error instanceof DOMException && error.name === "AbortError") return;
-            }
-          }
-
-          window.open(
-            `https://api.whatsapp.com/send?phone=919871482162&text=${encodeURIComponent(message)}`,
-            "_blank",
-            "noopener,noreferrer",
-          );
-        }}
+        href={whatsappUrl}
         target="_blank"
         rel="noreferrer"
         aria-label={`Inquire about ${title} on WhatsApp`}
