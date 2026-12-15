@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Ratnagiri's privacy policy — how we protect and handle your personal information.",
+  description: "Ratna treasure's privacy policy — how we protect and handle your personal information.",
 };
 
 export default function PrivacyPage() {

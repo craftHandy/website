@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
 
   return {
     title: seo?.title || collection.title,
-    description: seo?.description || `Explore the ${collection.title} collection — handcrafted Indian jewelry by Ratnagiri.`,
+    description: seo?.description || `Explore the ${collection.title} collection — handcrafted Indian jewelry by Ratna treasure.`,
     openGraph: {
       title: seo?.title || collection.title,
-      description: seo?.description || `Explore the ${collection.title} collection — handcrafted Indian jewelry by Ratnagiri.`,
+      description: seo?.description || `Explore the ${collection.title} collection — handcrafted Indian jewelry by Ratna treasure.`,
       images: collection.image ? [{ url: collection.image }] : undefined,
     },
   };

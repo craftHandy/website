@@ -73,7 +73,7 @@ export function WhatsAppWidget() {
         </div>
 
         <a
-          href="https://wa.me/919871482162?text=Hello%20Ratna%20Treasure%20Handicraft%2C%20I%20would%20like%20to%20chat%20with%20you."
+          href="https://api.whatsapp.com/send?phone=919871482162&text=Hello%20Ratna%20Treasure%20Handicraft%2C%20I%20would%20like%20to%20chat%20with%20you."
           target="_blank"
           rel="noreferrer"
           className="

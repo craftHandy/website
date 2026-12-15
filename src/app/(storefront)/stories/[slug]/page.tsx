@@ -20,10 +20,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   return {
     title: post.title,
-    description: post.excerpt || `Read "${post.title}" — a story from Ratnagiri about Himalayan handicraft heritage.`,
+    description: post.excerpt || `Read "${post.title}" — a story from Ratna treasure about Himalayan handicraft heritage.`,
     openGraph: {
       title: post.title,
-      description: post.excerpt || `Read "${post.title}" — a story from Ratnagiri about Himalayan handicraft heritage.`,
+      description: post.excerpt || `Read "${post.title}" — a story from Ratna treasure about Himalayan handicraft heritage.`,
       type: "article",
       publishedTime: post.publishedAt,
       authors: post.author ? [post.author] : undefined,

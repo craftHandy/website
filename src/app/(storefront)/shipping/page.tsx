@@ -3,7 +3,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Shipping & Returns",
   description:
-    "Learn about Ratnagiri's shipping policies and hassle-free returns.",
+    "Learn about Ratna treasure's shipping policies and hassle-free returns.",
 };
 
 export default function ShippingPage() {
@@ -47,7 +47,7 @@ export default function ShippingPage() {
               </div>
             </div>
             <p className="mt-4 text-sm text-gold-muted font-poppins">
-              All items are carefully packaged in our signature Ratnagiri box
+              All items are carefully packaged in our signature Ratna treasure box
               with full insurance coverage during transit.
             </p>
           </section>

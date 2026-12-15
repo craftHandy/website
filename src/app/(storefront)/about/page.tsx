@@ -11,7 +11,7 @@ const values = [
     icon: Gem,
     title: "Authenticity",
     description:
-      "Every piece at Ratnagiri is crafted using genuine gemstones, hallmarked gold, and ethically sourced materials. We guarantee the authenticity of every creation with a certificate of origin.",
+      "Every piece at Ratna treasure is crafted using genuine gemstones, hallmarked gold, and ethically sourced materials. We guarantee the authenticity of every creation with a certificate of origin.",
   },
   {
     icon: Award,
@@ -23,7 +23,7 @@ const values = [
     icon: Heart,
     title: "Heritage",
     description:
-      "Rooted in the royal traditions of Jaipur, Ratnagiri honors the legacy of Indian jewelry-making. We draw inspiration from Mughal motifs, temple architecture, and the timeless elegance of bridal adornment.",
+      "Rooted in the royal traditions of Jaipur, Ratna treasure honors the legacy of Indian jewelry-making. We draw inspiration from Mughal motifs, temple architecture, and the timeless elegance of bridal adornment.",
   },
   {
     icon: Shield,
@@ -38,7 +38,7 @@ const processSteps = [
     number: "01",
     title: "Design",
     description:
-      "Every Ratnagiri piece begins as a hand-sketched vision. Our designers study historical motifs, gemstone shapes, and modern silhouettes to create original works of art that honor tradition while embracing contemporary elegance.",
+      "Every Ratna treasure piece begins as a hand-sketched vision. Our designers study historical motifs, gemstone shapes, and modern silhouettes to create original works of art that honor tradition while embracing contemporary elegance.",
   },
   {
     number: "02",
@@ -103,7 +103,7 @@ export default function AboutPage() {
           </FadeIn>
           <FadeIn delay={0.3}>
             <p className="text-[var(--color-cream-dark)]/70 text-fluid-body leading-relaxed mb-10 max-w-xl mx-auto font-poppins">
-              For over three generations, Ratnagiri has been synonymous with the finest Indian
+              For over three generations, Ratna treasure has been synonymous with the finest Indian
               jewelry — a legacy of artistry, tradition, and an unwavering commitment to beauty
               that flows from the heart of Jaipur to the world.
             </p>
@@ -155,7 +155,7 @@ export default function AboutPage() {
 
       <FadeIn delay={0.3}>
         <p className="text-[#D6CCBA] text-base md:text-lg leading-8 max-w-2xl mx-auto font-poppins">
-          For over three generations, Ratnagiri has been synonymous
+          For over three generations, Ratna treasure has been synonymous
           with the finest Indian jewelry — a legacy of artistry,
           tradition, and an unwavering commitment to beauty that
           flows from the heart of Jaipur to the world.
@@ -193,7 +193,7 @@ export default function AboutPage() {
           <div className="space-y-8 text-[var(--color-cream-dark)]/70 text-fluid-body leading-relaxed max-w-4xl mx-auto font-poppins">
             <FadeIn>
               <p>
-                Ratnagiri &mdash; meaning &quot;mountain of gems&quot; &mdash; was born in the pink-hued city of Jaipur,
+                Ratna treasure &mdash; meaning &quot;mountain of gems&quot; &mdash; was born in the pink-hued city of Jaipur,
                 the historic heart of India&apos;s gemstone and jewelry trade. What began as a small
                 family workshop in the walled city&apos;s Johari Bazaar has blossomed into a celebrated
                 atelier known for its uncompromising quality and deep reverence for traditional
@@ -211,7 +211,7 @@ export default function AboutPage() {
             </FadeIn>
             <FadeIn delay={0.2}>
               <p>
-                Today, Ratnagiri works with over fifty master artisans across Rajasthan, many of
+                Today, Ratna treasure works with over fifty master artisans across Rajasthan, many of
                 whom represent the fifth or sixth generation of their craft. Our atelier is a
                 living museum of techniques &mdash; Kundan setting, Meenakari enameling, Thewa
                 glasswork, and hand-fabricated filigree &mdash; each practiced exactly as it has been
@@ -221,7 +221,7 @@ export default function AboutPage() {
             </FadeIn>
             <FadeIn delay={0.3}>
               <p>
-                Every Ratnagiri creation carries a quiet promise: that it was made with intention,
+                Every Ratna treasure creation carries a quiet promise: that it was made with intention,
                 by hands that have spent a lifetime perfecting their art, using materials chosen
                 not for their convenience but for their beauty and integrity. This is jewelry not
                 merely to be worn, but to be passed down — a luminous thread connecting past,
@@ -348,7 +348,7 @@ export default function AboutPage() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <p className="text-[var(--color-cream-dark)]/70 text-fluid-body leading-relaxed mb-10 max-w-xl mx-auto font-poppins">
-              From everyday elegance to heirloom masterpieces, each Ratnagiri creation carries the
+              From everyday elegance to heirloom masterpieces, each Ratna treasure creation carries the
               soul of India&apos;s finest jewelry traditions. Explore our collections and find a piece
               that speaks to your story.
             </p>
