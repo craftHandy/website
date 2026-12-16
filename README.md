@@ -1,5 +1,22 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Run with Docker
+
+Build and start the production image with Docker Compose:
+
+```bash
+NEXT_PUBLIC_API_URL=https://your-api.example.com docker compose up --build
+```
+
+Open [http://localhost:3000](http://localhost:3000). Set `PORT` to change the host port, for example `PORT=8080`. `NEXT_PUBLIC_API_URL` is a build argument because Next.js embeds it in client-side code; rebuild the image after changing it. Leave it empty to use the app's fallback behavior when no API is configured.
+
+To build and run without Compose:
+
+```bash
+docker build --build-arg NEXT_PUBLIC_API_URL=https://your-api.example.com -t jewelry-ecommerce .
+docker run --rm -p 3000:3000 jewelry-ecommerce
+```
+
 ## Getting Started
 
 First, run the development server:
