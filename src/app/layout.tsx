@@ -9,6 +9,11 @@ import { WhatsAppWidget } from "@/components/shared/whatsappWidget";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.png",
+  },
   title: {
     default: "Ratna Treasure Handicraft — Handcrafted Indian Jewelry",
     template: "%s | Ratna Treasure Handicraft",

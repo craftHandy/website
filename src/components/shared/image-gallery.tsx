@@ -34,9 +34,9 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
   const goNext = () => setSelectedIndex((i) => (i + 1) % images.length);
 
   return (
-    <div className={cn("flex w-full max-w-xl flex-col gap-3", className)}>
+    <div className={cn("mx-auto flex w-full min-w-0 max-w-[min(100%,20rem)] flex-col gap-2 sm:max-w-md sm:gap-3", className)}>
         <div
-          className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)] rounded-sm luxe-card"
+          className="relative aspect-[4/5] w-full max-h-[55vh] overflow-hidden bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)] rounded-sm luxe-card sm:max-h-[68vh]"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -51,8 +51,8 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
                 src={selectedImage.url}
                 alt={selectedImage.alt || ""}
                 fill
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-contain"
+                sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 44vw, 40vw"
                 priority
               />
             </motion.div>
@@ -95,7 +95,7 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
               key={`${image.url}-${index}`}
               onClick={() => setSelectedIndex(index)}
               className={cn(
-                "relative flex-shrink-0 aspect-square w-16 h-16 overflow-hidden rounded-sm transition-all duration-200 border-2 bg-[var(--color-surface-elevated)]",
+                "relative flex-shrink-0 aspect-square h-12 w-12 overflow-hidden rounded-sm transition-all duration-200 border-2 bg-[var(--color-surface-elevated)] sm:h-16 sm:w-16",
                 index === selectedIndex
                   ? "border-gold opacity-100"
                   : "border-transparent opacity-60 hover:opacity-100"

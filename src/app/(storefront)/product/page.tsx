@@ -362,50 +362,7 @@ function ProductListing() {
                 </div>
               </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h2 className="text-sm font-bold text-gold tracking-[0.18em]">
-                    Price range
-                  </h2>
-                  {(minPrice || maxPrice) && (
-                    <span className="bg-gold/10 text-gold text-[10px] font-semibold px-2 py-0.5 rounded-full">
-                      1
-                    </span>
-                  )}
-                </div>
-                <div className="grid grid-cols-2 gap-2 font-poppins">
-                  <input
-                    aria-label="Minimum price"
-                    defaultValue={minPrice}
-                    onBlur={(event) =>
-                      router.push(
-                        hrefFor({
-                          minPrice: event.target.value || undefined,
-                          page: "0",
-                        }),
-                      )
-                    }
-                    inputMode="decimal"
-                    placeholder="Min"
-                    className="h-10 min-w-0 border border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-2 text-sm"
-                  />
-                  <input
-                    aria-label="Maximum price"
-                    defaultValue={maxPrice}
-                    onBlur={(event) =>
-                      router.push(
-                        hrefFor({
-                          maxPrice: event.target.value || undefined,
-                          page: "0",
-                        }),
-                      )
-                    }
-                    inputMode="decimal"
-                    placeholder="Max"
-                    className="h-10 min-w-0 border border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-2 text-sm"
-                  />
-                </div>
-              </div>
+              {/* Price range filter temporarily hidden. */}
 
               {(categoryId ||
                 materialId ||
@@ -484,7 +441,7 @@ function ProductListing() {
               </div>
             ) : products.length ? (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                   {products.map((product, index) => (
                     <ProductCard
                       key={product.id}
@@ -697,60 +654,7 @@ function ProductListing() {
               </div>
             )}
 
-            {/* Price Range */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-sm font-bold text-gold tracking-[0.18em] uppercase">
-                  Price Range
-                </h2>
-                {(minPrice || maxPrice) && (
-                  <span className="bg-gold/10 text-gold text-[10px] font-semibold px-2 py-0.5 rounded-full">
-                    1
-                  </span>
-                )}
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="relative">
-                  <label className="absolute -top-2 left-3 text-[10px] text-[var(--color-cream-dark)] font-poppins uppercase tracking-wider bg-[var(--color-surface-elevated)] px-1">
-                    Min
-                  </label>
-                  <input
-                    aria-label="Minimum price"
-                    defaultValue={minPrice}
-                    onBlur={(event) =>
-                      router.push(
-                        hrefFor({
-                          minPrice: event.target.value || undefined,
-                          page: "0",
-                        }),
-                      )
-                    }
-                    inputMode="decimal"
-                    placeholder="0"
-                    className="w-full h-12 border-2 border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-4 text-sm font-poppins text-[var(--color-foreground)] placeholder:text-[var(--color-cream-dark)] focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-lg transition-colors"
-                  />
-                </div>
-                <div className="relative">
-                  <label className="absolute -top-2 left-3 text-[10px] text-[var(--color-cream-dark)] font-poppins uppercase tracking-wider bg-[var(--color-surface-elevated)] px-1">
-                    Max
-                  </label>
-                  <input
-                    aria-label="Maximum price"
-                    defaultValue={maxPrice}
-                    onBlur={(event) =>
-                      router.push(
-                        hrefFor({
-                          maxPrice: event.target.value || undefined,
-                          page: "0",
-                        }),
-                      )
-                    }
-                    inputMode="decimal"
-                    className="w-full h-12 border-2 border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-4 text-sm font-poppins text-[var(--color-foreground)] placeholder:text-[var(--color-cream-dark)] focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none rounded-lg transition-colors"
-                  />
-                </div>
-              </div>
-            </div>
+            {/* Price range filter temporarily hidden. */}
           </div>
         </SheetContent>
       </Sheet>

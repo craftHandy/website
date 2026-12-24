@@ -23,7 +23,7 @@ export function ProductCard({ product, index = 0, section }: ProductCardProps) {
       transition={{ duration: 0.5, delay: index * 0.05 }}
     >
       <div className="group">
-        <div className="group/image relative mb-4 aspect-[3/4] overflow-hidden rounded-sm border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] transition-all duration-500 luxe-card group-hover:border-[rgba(201,168,76,0.35)]">
+        <div className="group/image relative mb-2 sm:mb-4 aspect-[4/5] overflow-hidden rounded-sm border border-[var(--color-border-subtle)] bg-[var(--color-surface-elevated)] transition-all duration-500 luxe-card group-hover:border-[rgba(201,168,76,0.35)]">
           <Link
             href={`/product/${product.id}`}
             className="absolute inset-0"
@@ -35,7 +35,7 @@ export function ProductCard({ product, index = 0, section }: ProductCardProps) {
                 alt={product.images[0].alt || product.title}
                 fill
                 className="object-cover transition-transform duration-700 group-hover/image:scale-105"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center text-gold-muted">
@@ -74,7 +74,7 @@ export function ProductCard({ product, index = 0, section }: ProductCardProps) {
             </p>
           )}
           <h3
-            className={`line-clamp-2 text-center font-poppins text-sm font-medium text-[var(--color-foreground)] transition-colors group-hover/copy:text-gold text-fluid-small ${isArrivalSection ? "text-white" : ""}`}
+            className={`line-clamp-2 text-center font-poppins text-xs sm:text-sm font-medium text-[var(--color-foreground)] transition-colors group-hover/copy:text-gold text-fluid-small ${isArrivalSection ? "text-white" : ""}`}
           >
             {product.title}
           </h3>
