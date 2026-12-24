@@ -365,7 +365,7 @@ export function HomePageClient({
             </FadeIn>
 
             <StaggerContainer
-              className="grid gap-3 md:grid-cols-3 md:gap-2 lg:grid-cols-4"
+              className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-2 lg:grid-cols-4"
               staggerDelay={0.1}
             >
               {categories.slice(0, 8).map((category: Category) => (
@@ -374,7 +374,7 @@ export function HomePageClient({
                     href={`/product?categoryId=${category.id}`}
                     className="group block"
                   >
-                    <div className="relative aspect-[2/2] overflow-hidden rounded-xl bg-[var(--color-surface-elevated)]">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[var(--color-surface-elevated)] sm:aspect-square">
                       {/* Image */}
                       {category.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -473,11 +473,11 @@ export function HomePageClient({
               opts={{ align: "start", loop: false }}
               className="relative"
             >
-              <CarouselContent className="-ml-4 md:-ml-6">
+              <CarouselContent className="-ml-2 sm:-ml-6">
                 {arrivals.map((product, index) => (
                   <CarouselItem
                     key={product.id}
-                    className="pl-4 md:pl-6 basis-[78%] sm:basis-[46%] lg:basis-1/4"
+                    className="pl-2 basis-1/2 sm:pl-6 sm:basis-[46%] lg:basis-1/4"
                   >
                     <ProductCard
                       product={product}
@@ -638,11 +638,11 @@ export function HomePageClient({
             opts={{ align: "start", loop: false }}
             className="relative"
           >
-            <CarouselContent className="-ml-4 md:-ml-6">
+            <CarouselContent className="-ml-2 sm:-ml-6">
               {showcaseProducts.map((product, index) => (
                 <CarouselItem
                   key={product.id}
-                  className="pl-4 md:pl-6 basis-[78%] sm:basis-[46%] lg:basis-1/4"
+                  className="pl-2 basis-1/2 sm:pl-6 sm:basis-[46%] lg:basis-1/4"
                 >
                   <ProductCard
                     key={product.id}

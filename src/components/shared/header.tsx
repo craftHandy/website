@@ -173,15 +173,15 @@ export function Header() {
       </motion.div>
 
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-2">
+        <div className="flex min-w-0 items-center justify-between h-20 gap-1 sm:gap-2">
           {/* Mobile Menu Button */}
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-4">
 
         
           <div className="flex items-center lg:hidden shrink-0">
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 text-white hover:text-[#e9c176] transition-colors"
+              className="shrink-0 p-2 text-white hover:text-[#e9c176] transition-colors"
               aria-label="Toggle menu"
             >
               {mobileOpen ? (
@@ -200,7 +200,7 @@ export function Header() {
                 alt="Ratna Treasure Handicraft"
                 width={176}
                 height={44}
-                className="h-auto w-44 max-w-full"
+                className="h-auto w-28 max-w-full sm:w-44"
               />
             </div>
           </Link>
