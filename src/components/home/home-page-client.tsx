@@ -439,7 +439,8 @@ export function HomePageClient({
 
       {/* New Arrivals */}
       {arrivals.length > 0 && (
-        <section className="bg-[url('/bg.jpeg')] bg-cover bg-center bg-no-repeat px-6 py-8 lg:py-16">
+        <section className="bg-[var(--color-background)] px-6 py-8 lg:py-16">
+          {" "}
           <div className="mx-auto max-w-7xl">
             <FadeIn>
               <div className="mb-14 flex flex-col items-center gap-4">
@@ -624,13 +625,13 @@ export function HomePageClient({
               />
             </div>
 
-             <Link
-                  href="/product"
-                  className="flex w-fit items-center gap-2 pb-1 font-poppins text-xs font-semibold tracking-[0.2em] text-[var(--color-gold)] transition-colors hover:text-[var(--color-foreground)]"
-                >
-                  View All
-                  <ArrowRight size={14} />
-                </Link>
+            <Link
+              href="/product"
+              className="flex w-fit items-center gap-2 pb-1 font-poppins text-xs font-semibold tracking-[0.2em] text-[var(--color-gold)] transition-colors hover:text-[var(--color-foreground)]"
+            >
+              View All
+              <ArrowRight size={14} />
+            </Link>
           </FadeIn>
 
           <EmblaCarousel
