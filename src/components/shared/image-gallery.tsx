@@ -18,8 +18,6 @@ interface ImageGalleryProps {
 
 export function ImageGallery({ images, className }: ImageGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [isZoomed, setIsZoomed] = useState(false);
-  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
 
   if (!images || images.length === 0) {
     return (
@@ -35,21 +33,10 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
     setSelectedIndex((i) => (i - 1 + images.length) % images.length);
   const goNext = () => setSelectedIndex((i) => (i + 1) % images.length);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isZoomed) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setZoomOrigin({ x, y });
-  };
-
   return (
-    <div className={cn("flex flex-col gap-3", className)}>
+    <div className={cn("flex w-full max-w-xl flex-col gap-3", className)}>
         <div
-          className="relative aspect-[3/4] overflow-hidden bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)] rounded-sm cursor-zoom-in luxe-card"
-          onMouseMove={handleMouseMove}
-          onMouseEnter={() => setIsZoomed(true)}
-          onMouseLeave={() => setIsZoomed(false)}
+          className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)] rounded-sm luxe-card"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -64,17 +51,7 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
                 src={selectedImage.url}
                 alt={selectedImage.alt || ""}
                 fill
-                className={cn(
-                  "object-cover transition-transform duration-500",
-                  isZoomed && "scale-[2]"
-                )}
-                style={
-                  isZoomed
-                    ? {
-                        transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-                      }
-                    : undefined
-                }
+                className="object-cover"
                 sizes="(max-width: 640px) 100vw, 50vw"
                 priority
               />

@@ -213,7 +213,7 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
 
   try {
     const response = await fetch(HERO_SLIDES_ENDPOINT, {
-      next: { revalidate: 60 },
+      next: { revalidate: 5 },
     });
 
     if (!response.ok) {
