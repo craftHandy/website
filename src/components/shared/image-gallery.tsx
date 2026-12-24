@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -18,6 +18,7 @@ interface ImageGalleryProps {
 
 export function ImageGallery({ images, className }: ImageGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   if (!images || images.length === 0) {
     return (
@@ -34,9 +35,20 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
   const goNext = () => setSelectedIndex((i) => (i + 1) % images.length);
 
   return (
-    <div className={cn("mx-auto flex w-full min-w-0 max-w-[min(100%,20rem)] flex-col gap-2 sm:max-w-md sm:gap-3", className)}>
+    <div className={cn("mx-auto flex w-full min-w-0 max-w-[min(100%,24rem)] flex-col gap-2 sm:max-w-lg sm:gap-3", className)}>
         <div
-          className="relative aspect-[4/5] w-full max-h-[55vh] overflow-hidden bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)] rounded-sm luxe-card sm:max-h-[68vh]"
+          onTouchStart={(event) => {
+            touchStartX.current = event.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(event) => {
+            if (touchStartX.current === null) return;
+            const delta = event.changedTouches[0].clientX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(delta) < 40 || !hasMultiple) return;
+            if (delta < 0) goNext();
+            else goPrev();
+          }}
+          className="relative aspect-[4/5] w-full max-h-[55vh] touch-pan-y overflow-hidden bg-[var(--color-surface-elevated)] border border-[var(--color-border-subtle)] rounded-sm luxe-card sm:max-h-[68vh]"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -51,7 +63,7 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
                 src={selectedImage.url}
                 alt={selectedImage.alt || ""}
                 fill
-                className="object-contain"
+                className="object-cover"
                 sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 44vw, 40vw"
                 priority
               />
@@ -66,7 +78,7 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
                   e.stopPropagation();
                   goPrev();
                 }}
-                className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-black/70 hover:text-gold active:scale-95"
+                className="absolute left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-black/70 hover:text-gold active:scale-95 sm:flex"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -77,7 +89,7 @@ export function ImageGallery({ images, className }: ImageGalleryProps) {
                   e.stopPropagation();
                   goNext();
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-black/70 hover:text-gold active:scale-95"
+                className="absolute right-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-black/70 hover:text-gold active:scale-95 sm:flex"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
